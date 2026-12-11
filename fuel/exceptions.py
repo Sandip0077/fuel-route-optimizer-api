@@ -32,4 +32,3 @@ def api_exception_handler(exc: Exception, context: dict[str, Any]) -> Response |
             "errors": response.data,
         }
     return response
-

@@ -59,4 +59,3 @@ class RouteMapView(View):
         return HttpResponse(
             leaflet_html(route_id, geojson), content_type="text/html; charset=utf-8"
         )
-

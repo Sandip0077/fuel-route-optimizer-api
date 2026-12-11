@@ -74,4 +74,3 @@ else:
     }
 
 STATIC_URL = "static/"
-

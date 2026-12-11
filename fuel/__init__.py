@@ -1,2 +1,1 @@
 """Fuel route optimization application."""
-

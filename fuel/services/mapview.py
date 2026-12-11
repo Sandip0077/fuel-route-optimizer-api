@@ -86,14 +86,14 @@ def leaflet_html(route_id: str, geojson: dict[str, Any]) -> str:
     title = escape(f"Fuel route {route_id}")
     return "\n".join(
         [
-            "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">",
-            "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">",
+            '<!doctype html><html lang="en"><head><meta charset="utf-8">',
+            '<meta name="viewport" content="width=device-width,initial-scale=1">',
             f"<title>{title}</title>",
-            "<link rel=\"stylesheet\" href=\"https://unpkg.com/leaflet@1.9.4/dist/leaflet.css\">",
+            '<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">',
             "<style>html,body,#map{height:100%;margin:0}.fuel-stop{background:#157f3b;color:#fff;",
             "border-radius:50%;text-align:center;padding:4px}</style></head><body>",
-            "<div id=\"map\"></div>",
-            "<script src=\"https://unpkg.com/leaflet@1.9.4/dist/leaflet.js\"></script>",
+            '<div id="map"></div>',
+            '<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>',
             f"<script>const data={payload};const map=L.map('map');",
             "const route=L.geoJSON(data,{style:{color:'#2563eb',weight:5},",
             "pointToLayer:(feature,latlng)=>{const p=feature.properties;",

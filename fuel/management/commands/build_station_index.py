@@ -36,8 +36,12 @@ def state_bounds(rows: list[dict[str, str]]) -> dict[str, tuple[float, float, fl
     for row in rows:
         values[row["state"]].append((float(row["lat"]), float(row["lon"])))
     return {
-        state: (min(lat for lat, _ in points) - 0.75, max(lat for lat, _ in points) + 0.75,
-                min(lon for _, lon in points) - 0.75, max(lon for _, lon in points) + 0.75)
+        state: (
+            min(lat for lat, _ in points) - 0.75,
+            max(lat for lat, _ in points) + 0.75,
+            min(lon for _, lon in points) - 0.75,
+            max(lon for _, lon in points) + 0.75,
+        )
         for state, points in values.items()
     }
 

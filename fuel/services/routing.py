@@ -85,9 +85,10 @@ def haversine_miles(points: np.ndarray) -> np.ndarray:
     deltas = np.diff(lon_lat, axis=0)
     latitude_1 = lon_lat[:-1, 1]
     latitude_2 = lon_lat[1:, 1]
-    a = np.sin(deltas[:, 1] / 2) ** 2 + np.cos(latitude_1) * np.cos(latitude_2) * np.sin(
-        deltas[:, 0] / 2
-    ) ** 2
+    a = (
+        np.sin(deltas[:, 1] / 2) ** 2
+        + np.cos(latitude_1) * np.cos(latitude_2) * np.sin(deltas[:, 0] / 2) ** 2
+    )
     return 2 * EARTH_RADIUS_MILES * np.arcsin(np.sqrt(a))
 
 
