@@ -1,5 +1,3 @@
-"""HTTP views for the fuel API."""
-
 from __future__ import annotations
 
 from django.core.cache import cache
@@ -16,15 +14,11 @@ from fuel.services.routing import RoutingError
 
 
 class HealthView(View):
-    """Return process health without touching external services."""
-
     def get(self, request: object) -> JsonResponse:
         return JsonResponse({"status": "ok"})
 
 
 class RouteView(APIView):
-    """Calculate a route from query-string or JSON input."""
-
     @extend_schema(request=RouteRequestSerializer, responses={200: dict})
     def post(self, request: object) -> Response:
         return self._calculate(request.data)
@@ -49,8 +43,6 @@ class RouteView(APIView):
 
 
 class RouteMapView(View):
-    """Serve a cached route as a Leaflet visualization without provider calls."""
-
     def get(self, request: object, route_id: str) -> HttpResponse:
         detail = cache.get(f"fuel:route-detail:{route_id}")
         if not detail:

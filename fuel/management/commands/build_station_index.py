@@ -64,7 +64,7 @@ class Command(BaseCommand):
             "--offline-only", action="store_true", help="Do not call Nominatim for misses."
         )
 
-    def handle(self, *args: Any, **options: Any) -> None:
+    def handle(self, *_args: Any, **options: Any) -> None:
         source = options.get("gazetteer_source")
         if source:
             self._import_gazetteer(source)
