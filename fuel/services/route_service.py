@@ -21,6 +21,7 @@ from fuel.services.geocoding import (
     append_geocode_cache,
     read_geocode_cache,
 )
+from fuel.services.mapview import build_geojson
 from fuel.services.optimizer import InfeasibleRouteError, OptimizationResult, optimize_fuel_stops
 from fuel.services.routing import NoRouteError, Route, RoutingError, get_routing_provider
 from fuel.services.stations import get_station_index
@@ -228,10 +229,7 @@ def calculate_route(request_data: dict[str, object]) -> dict[str, object]:
             "corridor_miles": corridor.corridor_miles,
             "station_location_accuracy": "city-centroid",
         },
-        "map": {
-            "geojson": {"type": "FeatureCollection", "features": []},
-            "map_url": f"/api/v1/route/{route_id}/map",
-        },
+        "map": {"map_url": f"/api/v1/route/{route_id}/map"},
         "meta": {
             "external_api_calls": geocode_calls_start + geocode_calls_finish + routing_calls,
             "cache": "miss",
@@ -249,6 +247,10 @@ def calculate_route(request_data: dict[str, object]) -> dict[str, object]:
                 "price_per_gallon": round(cheapest.price, 3),
                 "route_mile": round(cheapest.route_mile, 2),
             }
+    response["map"] = {
+        "geojson": build_geojson(route.coordinates, response["start"], response["finish"], stops),
+        "map_url": f"/api/v1/route/{route_id}/map",
+    }
     cache.set(full_key, copy.deepcopy(response), CACHE_SECONDS)
     cache.set(
         f"fuel:route-detail:{route_id}",
