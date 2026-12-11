@@ -102,11 +102,11 @@ machine. Times include the external routing call and the local calculation.
 
 | Route | Miles | Stops | Compute ms | External calls |
 | --- | ---: | ---: | ---: | ---: |
-| Los Angeles to New York | 2801.0 | 47 | 1996.5 | 1 |
-| Miami to Seattle | 3302.3 | 48 | 1893.4 | 1 |
-| Dallas to Chicago | 914.4 | 17 | 1006.5 | 1 |
-| Phoenix to Denver | 824.8 | 18 | 1005.9 | 1 |
-| Atlanta to Boston | 1070.7 | 25 | 1027.3 | 1 |
+| Los Angeles to New York | 2801.0 | 47 | 1405.7 | 1 |
+| Miami to Seattle | 3302.3 | 48 | 1132.0 | 1 |
+| Dallas to Chicago | 914.4 | 17 | 1028.4 | 1 |
+| Phoenix to Denver | 824.8 | 18 | 1078.6 | 1 |
+| Atlanta to Boston | 1070.7 | 25 | 1100.0 | 1 |
 
 ## Tests
 
