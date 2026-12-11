@@ -1,0 +1,34 @@
+{
+  "info": {
+    "name": "Fuel Route Optimizer API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{"key": "baseUrl", "value": "http://127.0.0.1:8000"}],
+  "item": [
+    {
+      "name": "Short trip — Dallas to Fort Worth",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"start\": \"Dallas, TX\",\n  \"finish\": \"Fort Worth, TX\"\n}"},
+        "url": "{{baseUrl}}/api/v1/route"
+      }
+    },
+    {
+      "name": "Cross-country — Dallas to Seattle",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"start\": \"Dallas, TX\",\n  \"finish\": \"Seattle, WA\",\n  \"corridor_miles\": 5\n}"},
+        "url": "{{baseUrl}}/api/v1/route"
+      }
+    },
+    {
+      "name": "Error — non-US location",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/route?start=London%2C%20UK&finish=Dallas%2C%20TX"
+      }
+    }
+  ]
+}

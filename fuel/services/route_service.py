@@ -19,6 +19,7 @@ from fuel.services.geocoding import (
     Gazetteer,
     NominatimGeocoder,
     append_geocode_cache,
+    normalize_city,
     read_geocode_cache,
 )
 from fuel.services.mapview import build_geojson
@@ -49,8 +50,11 @@ def _normal_input(value: str) -> str:
 
 
 def _is_us_coordinate(lat: float, lon: float) -> bool:
-    """Reject clearly non-US coordinate input without an external reverse geocoder."""
-    return 18 <= lat <= 72 and -179 <= lon <= -65
+    """Accept coordinates inside a conservative envelope of an offline US state."""
+    return any(
+        abs(place.lat - lat) <= 1.2 and abs(place.lon - lon) <= 1.2
+        for place in Gazetteer().by_key.values()
+    )
 
 
 def resolve_location(query: str) -> tuple[ResolvedLocation, int]:
@@ -77,7 +81,7 @@ def resolve_location(query: str) -> tuple[ResolvedLocation, int]:
     gazetteer = Gazetteer()
     place = gazetteer.resolve(city, state)
     if place is None:
-        city_key = _normal_input(city)
+        city_key = normalize_city(city)
         place = read_geocode_cache().get((city_key, state))
     calls = 0
     if place is None:
@@ -90,7 +94,7 @@ def resolve_location(query: str) -> tuple[ResolvedLocation, int]:
                 code="unresolvable_location",
             ) from exc
         if place is not None:
-            append_geocode_cache(place, _normal_input(city))
+            append_geocode_cache(place, normalize_city(city))
     if place is None:
         raise UnprocessableEntity(
             detail={"location": f"could not resolve {city}, {state}"}, code="unresolvable_location"

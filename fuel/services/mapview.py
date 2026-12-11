@@ -82,7 +82,7 @@ def build_geojson(
 
 def leaflet_html(route_id: str, geojson: dict[str, Any]) -> str:
     """Render an HTML document whose only dynamic input is safely encoded GeoJSON."""
-    payload = json.dumps(geojson, separators=(",", "<"))
+    payload = json.dumps(geojson, separators=(",", ":")).replace("</", "<\\/")
     title = escape(f"Fuel route {route_id}")
     return "\n".join(
         [

@@ -39,7 +39,7 @@ class Place:
 
 
 class Gazetteer:
-    """In-memory city/state lookup backed by the committed Census-derived CSV."""
+    """In-memory city/state lookup backed by the committed offline city CSV."""
 
     def __init__(self, path: Path = GAZETTEER_PATH) -> None:
         self.by_key: dict[tuple[str, str], Place] = {}
