@@ -38,6 +38,7 @@ REST_FRAMEWORK = {
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.AnonRateThrottle"],
     "DEFAULT_THROTTLE_RATES": {"anon": "60/min"},
+    "UNAUTHENTICATED_USER": None,
     "EXCEPTION_HANDLER": "fuel.exceptions.api_exception_handler",
 }
 SPECTACULAR_SETTINGS = {
