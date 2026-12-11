@@ -34,7 +34,7 @@ def main() -> None:
         )
         elapsed = (time.perf_counter() - started) * 1_000
         print(
-            f"{start} -> {finish}: compute_ms={elapsed:.1f}, "
+            f"{start} -> {finish}: miles={result['distance_miles']:.1f}, compute_ms={elapsed:.1f}, "
             f"stops={result['summary']['number_of_stops']}, "
             f"provider_calls={result['meta']['external_api_calls']}"
         )
